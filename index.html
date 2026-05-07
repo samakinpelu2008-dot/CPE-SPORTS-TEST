@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="google-site-verification" content="92g10r9VZnV_f9GdAVjDp2ylBEGpu4h8FryDdnRbD_0" />
+    <title>CPE Sports - Home</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The official digital platform for sports in the Computer Engineering Department.">
+    <meta name="theme-color" content="#ff0000">
+    <link rel="manifest" href="manifest.json">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding-top: 70px;
+            font-family: 'Poppins', sans-serif;
+            background-color: white;
+        }
+
+        /* ── FULL SCREEN LOADER ── */
+        #appLoader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: red;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        #appLoader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        #appLoader img {
+            width: 100px;
+            animation: pulse 1.2s ease-in-out infinite;
+        }
+
+        #appLoader .loader-text {
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 20px;
+            letter-spacing: 2px;
+            opacity: 0.9;
+        }
+
+        #appLoader .loader-bar-wrap {
+            width: 160px;
+            height: 4px;
+            background: rgba(255,255,255,0.25);
+            border-radius: 10px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+
+        #appLoader .loader-bar {
+            height: 100%;
+            width: 0%;
+            background: white;
+            border-radius: 10px;
+            animation: loadBar 2.5s ease forwards;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1);    opacity: 1; }
+            50%       { transform: scale(1.08); opacity: 0.8; }
+        }
+
+        @keyframes loadBar {
+            0%   { width: 0%; }
+            60%  { width: 70%; }
+            100% { width: 100%; }
+        }
+
+        /* ── BANNER ── */
+        .banner {
+            background: red;
+            padding: 5px 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 60px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .menu-icon {
+            font-size: 40px;
+            cursor: pointer;
+            color: white;
+            line-height: 1;
+            user-select: none;
+        }
+
+        .profile img {
+            border-radius: 50%;
+            object-fit: cover;
+            cursor: pointer;
+            display: block;
+        }
+
+        /* ── OVERLAY MENU ── */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: red;
+            display: none;
+            z-index: 3000;
+            overflow-y: auto;
+        }
+
+        .overlay.show {
+            display: block;
+        }
+
+        .overlay-header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 16px;
+            left: 15px;
+            font-size: 22px;
+            color: white;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .overlay-content {
+            margin-top: 10px;
+            padding: 10px 20px 30px;
+        }
+
+        .overlay-content a {
+            display: block;
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            margin: 14px 0;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+            padding-bottom: 14px;
+            transition: opacity 0.2s;
+        }
+
+        .overlay-content a:last-child {
+            border-bottom: none;
+        }
+
+        .overlay-content a:active {
+            opacity: 0.6;
+        }
+
+        /* ── MAIN POST ── */
+        .image-post img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .post {
+            background: red;
+            padding: 15px;
+        }
+
+        .post-title {
+            color: #FAA0A0;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .post-text {
+            color: white;
+            font-size: 24px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        /* ── NEWS SECTION ── */
+        .section-title {
+            color: red;
+            font-size: 20px;
+            font-weight: 700;
+            padding: 15px 15px 5px;
+            margin: 0;
+        }
+
+        .news-item {
+            display: flex;
+            gap: 12px;
+            padding: 12px 15px;
+            margin: 8px 15px;
+            cursor: pointer;
+            background: red;
+            border-radius: 10px;
+            align-items: center;
+            transition: opacity 0.2s;
+        }
+
+        .news-item:active {
+            opacity: 0.75;
+        }
+
+        .news-item img {
+            width: 90px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 6px;
+            flex-shrink: 0;
+        }
+
+        .news-text h3 {
+            font-size: 14px;
+            color: white;
+            margin: 0;
+            line-height: 1.3;
+        }
+
+        .more-news-btn {
+            display: block;
+            text-align: center;
+            background: red;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 15px;
+            margin: 15px;
+            transition: opacity 0.2s;
+        }
+
+        .more-news-btn:active {
+            opacity: 0.75;
+        }
+
+        /* ── FIXTURES ── */
+        .fixture-box {
+            background: #f5f5f5;
+            margin: 10px 15px;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid red;
+        }
+
+        .fixture-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            font-size: 13px;
+            color: red;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+
+        .match {
+            text-align: center;
+        }
+
+        .match p {
+            margin: 4px 0;
+            font-size: 13px;
+            color: #555;
+        }
+
+        .teams {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .team-info {
+            text-align: center;
+            flex: 1;
+        }
+
+        .team-info img {
+            width: 55px;
+            height: 55px;
+            object-fit: contain;
+        }
+
+        .team-info p {
+            font-size: 12px;
+            font-weight: 600;
+            margin: 4px 0 0;
+            color: #222;
+        }
+
+        .score-box {
+            background: red;
+            color: white;
+            padding: 8px 14px;
+            font-size: 22px;
+            font-weight: 700;
+            border-radius: 8px;
+            margin: 0 5px;
+        }
+
+        .vs-box {
+            font-size: 18px;
+            font-weight: 700;
+            color: #aaa;
+            padding: 0 10px;
+        }
+
+        /* ── EMPTY STATE ── */
+        .empty-state {
+            text-align: center;
+            color: #aaa;
+            padding: 30px 15px;
+            font-size: 14px;
+        }
+
+        /* ── DIVIDER ── */
+        .divider {
+            height: 1px;
+            background: #eee;
+            margin: 5px 15px;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background: #c0392b;
+            color: white;
+            padding: 30px 15px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        footer img {
+            margin-bottom: 15px;
+        }
+
+        .social-icons {
+            margin: 15px 0;
+        }
+
+        .social-icons a {
+            margin: 0 10px;
+            color: white;
+            font-size: 22px;
+            transition: opacity 0.2s;
+        }
+
+        .social-icons a:active {
+            opacity: 0.6;
+        }
+
+        .footer-links {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-size: 13px;
+            margin-left: 15px;
+        }
+
+        .copyright {
+            font-size: 12px;
+            color: rgba(255,255,255,0.7);
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ── FULL SCREEN LOADER ── -->
+    <div id="appLoader">
+        <img src="images/Logo.png" alt="CPE Sports">
+        <div class="loader-text">CPE SPORTS</div>
+        <div class="loader-bar-wrap">
+            <div class="loader-bar"></div>
+        </div>
+    </div>
+
+    <!-- BANNER -->
+    <div class="banner">
+        <div class="menu-icon" onclick="toggleMenu()">&#8801;</div>
+        <div>
+            <img src="images/Logo.png" height="48" alt="CPE Sports Logo">
+        </div>
+        <div class="profile">
+            <img src="images/Profile.jpg" width="46" height="46" alt="Profile" id="profileIcon">
+        </div>
+    </div>
+
+    <!-- OVERLAY MENU -->
+    <div class="overlay" id="overlay">
+        <div class="overlay-header">
+            <img src="images/Logo.png" height="46" alt="CPE Sports Logo">
+        </div>
+        <div class="close-btn" onclick="toggleMenu()">&#x2716;</div>
+        <div class="overlay-content">
+            <a href="index.html">🏠 HOME</a>
+            <a href="news-list.html">📰 NEWS</a>
+            <a href="about.html">ℹ️ ABOUT</a>
+            <a href="tv.html">📺 CPE TV</a>
+            <a href="team.html">👥 TEAM</a>
+            <a href="fixtures.html">📅 FIXTURES & RESULTS</a>
+            <a href="girls.html">⚽ GIRLS</a>
+            <a href="album.html">🖼️ SPORT ALBUM</a>
+            <a href="predict.html">🔮 CPE PREDICT</a>
+            <a href="records.html">🏆 TEAM RECORDS</a>
+            <a href="shop.html">🛒 SHOP</a>
+            <a href="join.html">✍️ JOIN</a>
+            <a href="account.html">👤 ACCOUNT</a>
+        </div>
+    </div>
+
+    <!-- MAIN POST -->
+    <div id="imageContainer"></div>
+    <div id="postContainer"></div>
+
+    <!-- NEWS SECTION -->
+    <h2 class="section-title">Latest News</h2>
+    <div id="newsContainer"></div>
+    <a href="news-list.html" class="more-news-btn">More News</a>
+
+    <div class="divider"></div>
+
+    <!-- FIXTURES -->
+    <h2 class="section-title">Fixtures & Results</h2>
+    <div id="fixturesContainer"></div>
+
+    <!-- FOOTER -->
+    <footer>
+        <img src="images/Logo.png" height="70" alt="CPE Sports Logo">
+        <div class="social-icons">
+            <a href="https://youtube.com" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://x.com" target="_blank" aria-label="X / Twitter"><i class="fab fa-x-twitter"></i></a>
+            <a href="https://facebook.com" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://tiktok.com" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        </div>
+        <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="join.html">Join</a>
+            <a href="account.html">Account</a>
+        </div>
+        <p class="copyright">CPE Sports &copy; 2025 — Computer Engineering Department</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById("overlay").classList.toggle("show");
+        }
+
+        function hideLoader() {
+            document.getElementById("appLoader").classList.add("hidden");
+        }
+
+        // Safety net — always hide after 6s no matter what
+        setTimeout(hideLoader, 6000);
+
+        // Register PWA service worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('service-worker.js')
+                    .catch(err => console.log('SW failed:', err));
+            });
+        }
+    </script>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCXEwNI2pRGt5tN_68xhTU7c5McUdz2HL8",
+            authDomain: "cpe--football.firebaseapp.com",
+            projectId: "cpe--football",
+            storageBucket: "cpe--football.firebasestorage.app",
+            messagingSenderId: "986780347918",
+            appId: "1:986780347918:web:eb427cf5dd652cdae6565f"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // Profile icon — redirect based on auth state
+        onAuthStateChanged(auth, (user) => {
+            document.getElementById("profileIcon").addEventListener("click", () => {
+                window.location.href = user ? "dashboard.html" : "account.html";
+            });
+        });
+
+        window.openNews = function(id) {
+            window.location.href = "news.html?id=" + id;
+        };
+
+        async function loadMainPost() {
+            try {
+                const snap = await getDoc(doc(db, "news", "main"));
+                if (snap.exists()) {
+                    const d = snap.data();
+                    document.getElementById("imageContainer").innerHTML =
+                        `<div class="image-post"><img src="${d.image}" alt="${d.title}"></div>`;
+                    document.getElementById("postContainer").innerHTML =
+                        `<div class="post">
+                            <div class="post-title">${d.title}</div>
+                            <div class="post-text">${d.text}</div>
+                        </div>`;
+                }
+            } catch (e) {
+                console.error("Main post error:", e);
+            }
+        }
+
+        async function loadHomepageNews() {
+            const container = document.getElementById("newsContainer");
+            let count = 0;
+            let html = "";
+            try {
+                for (let i = 1; i <= 5; i++) {
+                    const snap = await getDoc(doc(db, "homepageNews", String(i)));
+                    if (snap.exists()) {
+                        const d = snap.data();
+                        count++;
+                        html += `
+                            <div class="news-item" onclick="openNews(${i})">
+                                <img src="${d.image}" alt="${d.title}">
+                                <div class="news-text"><h3>${d.title}</h3></div>
+                            </div>
+                            <div class="divider"></div>
+                        `;
+                    }
+                }
+                container.innerHTML = count === 0
+                    ? `<div class="empty-state">No news available</div>`
+                    : html;
+            } catch (e) {
+                container.innerHTML = `<div class="empty-state">Could not load news</div>`;
+            }
+        }
+
+        async function loadFixtures() {
+            const container = document.getElementById("fixturesContainer");
+            let html = "";
+            try {
+                const nextSnap = await getDoc(doc(db, "fixtures", "next"));
+                if (nextSnap.exists()) {
+                    const d = nextSnap.data();
+                    html += `
+                        <div class="fixture-box">
+                            <div class="fixture-header">
+                                <span>Next Fixture</span>
+                                <span>${d.competition || ""}</span>
+                            </div>
+                            <div class="match">
+                                <p>${d.date || ""}</p>
+                                <div class="teams">
+                                    <div class="team-info">
+                                        <img src="${d.team1Logo}" alt="${d.team1}">
+                                        <p>${d.team1}</p>
+                                    </div>
+                                    <div class="vs-box">${d.time || "VS"}</div>
+                                    <div class="team-info">
+                                        <img src="${d.team2Logo}" alt="${d.team2}">
+                                        <p>${d.team2}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>`;
+                }
+
+                const lastSnap = await getDoc(doc(db, "fixtures", "last"));
+                if (lastSnap.exists()) {
+                    const d = lastSnap.data();
+                    html += `
+                        <div class="fixture-box">
+                            <div class="fixture-header">
+                                <span>Last Result</span>
+                                <span>${d.competition || ""}</span>
+                            </div>
+                            <div class="match">
+                                <p>${d.date || ""}</p>
+                                <div class="teams">
+                                    <div class="team-info"><p>${d.team1}</p></div>
+                                    <div class="score-box">${d.score1}</div>
+                                    <div class="score-box">${d.score2}</div>
+                                    <div class="team-info"><p>${d.team2}</p></div>
+                                </div>
+                            </div>
+                        </div>`;
+                }
+
+                container.innerHTML = html || `<div class="empty-state">No fixtures available</div>`;
+            } catch (e) {
+                container.innerHTML = `<div class="empty-state">Could not load fixtures</div>`;
+            }
+        }
+
+        // ── Load everything, then hide loader ──
+        async function initPage() {
+            try {
+                await Promise.all([
+                    loadMainPost(),
+                    loadHomepageNews(),
+                    loadFixtures()
+                ]);
+            } catch (e) {
+                console.error("Init error:", e);
+            } finally {
+                // Small buffer so the bar animation looks complete
+                setTimeout(() => {
+                    document.getElementById("appLoader").classList.add("hidden");
+                }, 400);
+            }
+        }
+
+        initPage();
+    </script>
+
+</body>
+  </html>
+  
