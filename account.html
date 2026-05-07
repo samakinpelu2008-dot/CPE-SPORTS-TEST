@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Account - CPE Sports</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Login or sign up to CPE Sports.">
+    <meta name="theme-color" content="#ff0000">
+    <link rel="manifest" href="manifest.json">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: red;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* ── CARD ── */
+        .card {
+            background: white;
+            width: 100%;
+            max-width: 400px;
+            padding: 30px 25px;
+            border-radius: 16px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+            text-align: center;
+        }
+
+        /* ── LOGO ── */
+        .logo img {
+            width: 75px;
+            margin-bottom: 5px;
+        }
+
+        /* ── TITLE ── */
+        h2 {
+            color: red;
+            margin: 10px 0 20px;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        /* ── INPUT GROUP ── */
+        .input-group {
+            margin-bottom: 14px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: 'Poppins', sans-serif;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .input-group input:focus {
+            border-color: red;
+        }
+
+        /* ── BUTTON ── */
+        .btn {
+            width: 100%;
+            padding: 13px;
+            background: red;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 16px;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            margin-top: 6px;
+            transition: background 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            background: darkred;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn .spinner {
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(255,255,255,0.4);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            display: none;
+        }
+
+        .btn.loading .spinner {
+            display: block;
+        }
+
+        .btn.loading .btn-text {
+            display: none;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ── MESSAGE ── */
+        #message {
+            font-size: 13px;
+            margin-top: 12px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            display: none;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        #message.error {
+            background: #fdecea;
+            color: #c0392b;
+            display: block;
+        }
+
+        #message.success {
+            background: #eafaf1;
+            color: #1e8449;
+            display: block;
+        }
+
+        /* ── DIVIDER ── */
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 18px 0 14px;
+            color: #aaa;
+            font-size: 12px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #eee;
+        }
+
+        /* ── SWITCH ── */
+        .switch {
+            margin-top: 18px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .switch span {
+            color: red;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        /* ── BACK LINK ── */
+        .back-link {
+            margin-top: 20px;
+            font-size: 13px;
+            color: rgba(255,255,255,0.85);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .back-link:hover {
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+
+        <div class="logo">
+            <img src="images/Logo.png" alt="CPE Sports">
+        </div>
+
+        <h2 id="formTitle">Welcome Back</h2>
+
+        <!-- USERNAME — signup only -->
+        <div class="input-group" id="usernameGroup" style="display:none;">
+            <label>Username</label>
+            <input type="text" id="username" placeholder="Enter your username">
+        </div>
+
+        <!-- EMAIL -->
+        <div class="input-group">
+            <label>Email</label>
+            <input type="email" id="email" placeholder="Enter your email">
+        </div>
+
+        <!-- PASSWORD -->
+        <div class="input-group">
+            <label>Password</label>
+            <input type="password" id="password" placeholder="Enter your password">
+        </div>
+
+        <!-- CONFIRM PASSWORD — signup only -->
+        <div class="input-group" id="confirmGroup" style="display:none;">
+            <label>Confirm Password</label>
+            <input type="password" id="confirmPassword" placeholder="Confirm your password">
+        </div>
+
+        <!-- MESSAGE -->
+        <div id="message"></div>
+
+        <!-- SUBMIT BUTTON -->
+        <button class="btn" id="authBtn" onclick="handleAuth()">
+            <div class="spinner"></div>
+            <span class="btn-text">Login</span>
+        </button>
+
+        <div class="divider">or</div>
+
+        <div class="switch" id="switchText">
+            Don't have an account? <span onclick="toggleMode()">Sign Up</span>
+        </div>
+
+    </div>
+
+    <a href="index.html" class="back-link">← Back to Home</a>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import {
+            getAuth,
+            createUserWithEmailAndPassword,
+            signInWithEmailAndPassword,
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import {
+            getFirestore,
+            setDoc,
+            doc
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCXEwNI2pRGt5tN_68xhTU7c5McUdz2HL8",
+            authDomain: "cpe--football.firebaseapp.com",
+            projectId: "cpe--football",
+            storageBucket: "cpe--football.firebasestorage.app",
+            messagingSenderId: "986780347918",
+            appId: "1:986780347918:web:eb427cf5dd652cdae6565f"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        let isLogin = true;
+
+        // If already logged in, skip to dashboard
+        onAuthStateChanged(auth, (user) => {
+            if (user) window.location.href = "dashboard.html";
+        });
+
+        // ── TOGGLE MODE ──
+        window.toggleMode = function () {
+            isLogin = !isLogin;
+            document.getElementById("formTitle").innerText = isLogin ? "Welcome Back" : "Create Account";
+            document.querySelector(".btn-text").innerText  = isLogin ? "Login" : "Sign Up";
+            document.getElementById("usernameGroup").style.display = isLogin ? "none" : "block";
+            document.getElementById("confirmGroup").style.display  = isLogin ? "none" : "block";
+            document.getElementById("switchText").innerHTML = isLogin
+                ? `Don't have an account? <span onclick="toggleMode()">Sign Up</span>`
+                : `Already have an account? <span onclick="toggleMode()">Login</span>`;
+            clearMessage();
+        };
+
+        function showMessage(text, type = "error") {
+            const el = document.getElementById("message");
+            el.innerText = text;
+            el.className = type;
+        }
+
+        function clearMessage() {
+            const el = document.getElementById("message");
+            el.innerText = "";
+            el.className = "";
+        }
+
+        function setLoading(state) {
+            const btn = document.getElementById("authBtn");
+            btn.disabled = state;
+            btn.classList.toggle("loading", state);
+        }
+
+        // ── HANDLE AUTH ──
+        window.handleAuth = async function () {
+            clearMessage();
+
+            const email    = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+            const confirm  = document.getElementById("confirmPassword").value;
+            const username = document.getElementById("username").value.trim();
+
+            if (!email || !password) {
+                showMessage("Please fill in all required fields.");
+                return;
+            }
+
+            if (!isLogin) {
+                if (!username) { showMessage("Please enter a username."); return; }
+                if (password.length < 6) { showMessage("Password must be at least 6 characters."); return; }
+                if (password !== confirm) { showMessage("Passwords do not match."); return; }
+            }
+
+            setLoading(true);
+
+            try {
+                if (isLogin) {
+                    await signInWithEmailAndPassword(auth, email, password);
+                    window.location.href = "dashboard.html";
+                } else {
+                    const userCred = await createUserWithEmailAndPassword(auth, email, password);
+                    await setDoc(doc(db, "users", userCred.user.uid), {
+                        username,
+                        email,
+                        createdAt: new Date().toISOString()
+                    });
+                    showMessage("Account created! You can now log in.", "success");
+                    setTimeout(() => {
+                        isLogin = true;
+                        window.toggleMode();
+                    }, 1500);
+                }
+            } catch (err) {
+                const msg = err.code === "auth/user-not-found"       ? "No account found with this email."
+                          : err.code === "auth/wrong-password"        ? "Incorrect password. Try again."
+                          : err.code === "auth/email-already-in-use"  ? "This email is already registered."
+                          : err.code === "auth/invalid-email"         ? "Please enter a valid email address."
+                          : err.code === "auth/too-many-requests"     ? "Too many attempts. Try again later."
+                          : "Something went wrong. Please try again.";
+                showMessage(msg);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        // Press Enter to submit
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") handleAuth();
+        });
+    </script>
+
+</body>
+</html>
